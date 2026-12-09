@@ -1,0 +1,10 @@
+# Never publish the signing key
+signing-key-private*.json
+*.pem
+*.key
+# Release files go to GitHub Releases, not the repository
+dist/
+*.mprupdate
+node_modules/
+.DS_Store
+*.log
