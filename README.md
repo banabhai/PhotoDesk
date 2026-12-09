@@ -4,7 +4,7 @@ Photo Desk is a photo editor and renamer that runs in your browser, on a compute
 
 **Open it here: https://banabhai.github.io/PhotoDesk/**
 
-**Version 3.2.0.** See [CHANGELOG.md](CHANGELOG.md) for what changed in each version. The version is also shown next to the name at the top of the app.
+**Version 3.3.0.** See [CHANGELOG.md](CHANGELOG.md) for what changed in each version. The version is also shown next to the name at the top of the app.
 
 ## What it does
 
@@ -13,6 +13,7 @@ Photo Desk is a photo editor and renamer that runs in your browser, on a compute
 - **Retouch:** automatic background removal and replacement, centring with an even border, crop, rotate and straighten, brightness, contrast, saturation and warmth, plus tools for cleaning up: eraser, brush, rectangle, lasso, magic wand, healing and clone.
 - **Layers:** put a cut-out of another picture on top of the photo, then move, size, turn, fade, flip, reorder and colour-match it.
 - **New file and text:** start a blank page (the same size as the photo, or a preset or your own size) and add text with the Type tool: font, size, colour, bold, italic, outline and shadow.
+- **Draw:** Paint brush, Shapes (line, arrow, rectangle, ellipse), Fill bucket and Gradient, each on its own layer. Layers snap to the middle and edges of the page and can be aligned with one click.
 - **Label bar:** an optional bar with your own title, colour and texts.
 - **Export:** renamed photos one by one or in a zip (folders kept), and an Excel list with thumbnails, the old and new names and a column for each name part, linked to the photos.
 - **Projects:** save your work as a light `.pdproj` project file, and continue where you left off. File › Open file opens a saved project again.

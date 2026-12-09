@@ -1,4 +1,4 @@
-# Photo Desk features (version 3.2.0)
+# Photo Desk features (version 3.3.0)
 
 ## Workspace
 
@@ -25,6 +25,17 @@ The workspace is laid out like a photo editing program. It has a dark work area,
 - **Text is a layer:** move, size, turn, fade and reorder it. Double-click it, or use Layer › Edit text…, to change it.
 - **Colours panel:** text colour and page colour, a swap button and swatches. A swatch recolours the selected text.
 - **Open file (Ctrl+O):** opens a saved project (`.pdproj`, or a zip with photos) or pictures. Blank pages come back by themselves.
+
+## Drawing, snapping and alignment
+
+- **Paint brush (P):** paints with the Text colour. Strokes join the selected paint layer, or start a new one.
+- **Shapes (U):** line, arrow, rectangle or ellipse, outline or filled, with a size slider.
+- **Fill bucket (K):** fills the whole page, or a same-coloured area (with a tolerance slider), with the Text colour.
+- **Gradient (G):** straight or round fade from the Text colour to see-through or to the Page colour.
+- **New empty layer:** a see-through layer the size of the page, to paint on.
+- **Snapping:** a dragged layer snaps to the middle and the edges of the page, shown with a guide line. Hold Alt to move freely.
+- **Align:** left, centre across, right, top, centre up and down, bottom, and centre on the page, from the Layers panel or the Layer menu.
+- **Panels:** top-bar buttons hide or show Photos, Layers, Colours and the settings panel. The Layers panel can be made taller by dragging its corner.
 
 ## Photos and folders
 

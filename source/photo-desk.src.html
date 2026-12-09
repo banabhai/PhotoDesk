@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Photo Desk 3.2.0</title>
+<title>Photo Desk 3.3.0</title>
 <!--SITE-HEAD-->
 <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
@@ -236,7 +236,7 @@ details summary{cursor:pointer;color:var(--muted)}
 .toolopts{position:absolute;top:8px;left:88px;right:8px;z-index:5;display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:rgba(32,34,38,.9);color:#e8e9eb;border-radius:8px;padding:5px 10px;font-size:12.5px;box-shadow:0 2px 12px rgba(0,0,0,.3);width:max-content;max-width:calc(100% - 96px)}
 .toolopts b{font-weight:600;color:#fff}.toolopts input[type=range]{width:110px;accent-color:#8ab4ff}.toolopts .bseg{border-color:rgba(255,255,255,.25)}.toolopts .bseg button{background:transparent;color:#e8e9eb;font-size:12px;padding:4px 9px}.toolopts .bseg button[aria-pressed=true]{background:rgba(255,255,255,.2);color:#fff}
 .toolopts .muted{color:#aeb2b8}.toolopts button.tb{border:0;border-radius:5px;padding:4px 9px;background:rgba(255,255,255,.14);color:#fff;font:600 12px/1 inherit;cursor:pointer}
-.stage.t-eyedrop canvas{cursor:crosshair}.stage.t-zoom canvas{cursor:zoom-in}.stage.t-zoom.alt canvas{cursor:zoom-out}.stage.brushing.wandsel canvas{cursor:crosshair}.stage.brushing.wandsel #brushRing{display:none!important}
+.stage.t-eyedrop canvas,.stage.t-draw canvas{cursor:crosshair}.stage.t-draw canvas{touch-action:none}.guide{position:absolute;z-index:7;pointer-events:none;background:#ff3d9a;width:1px;height:1px}.layalign{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}.layalign button{width:30px;height:28px;padding:0;display:grid;place-items:center}.layalign svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6}.stage.t-zoom canvas{cursor:zoom-in}.stage.t-zoom.alt canvas{cursor:zoom-out}.stage.brushing.wandsel canvas{cursor:crosshair}.stage.brushing.wandsel #brushRing{display:none!important}
 .shapebar{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:5;display:flex;align-items:center;gap:6px;background:rgba(20,22,26,.8);backdrop-filter:blur(6px);color:#fff;border-radius:9px;padding:5px 6px 5px 12px;font-size:12.5px;box-shadow:0 2px 12px rgba(0,0,0,.3);white-space:nowrap}
 .shapebar button{border:0;border-radius:6px;padding:5px 10px;font:600 12px/1 inherit;cursor:pointer;background:rgba(255,255,255,.14);color:#fff}
 .shapebar button.pri{background:var(--accent)}
@@ -624,7 +624,7 @@ details{border-color:#1a1a1a!important}
 .projname{width:190px;height:26px;background:transparent!important;border:1px solid transparent!important;color:#e3e3e3;font-size:12.5px;border-radius:3px!important;padding:0 8px;text-overflow:ellipsis}
 .projname:hover{border-color:#4a4a4a!important}.projname:focus{background:#1e1e1e!important;border-color:var(--focus)!important}
 .workspace.no-lib{grid-template-columns:minmax(0,1fr) 340px}.workspace.no-insp{grid-template-columns:280px minmax(0,1fr)}.workspace.no-lib.no-insp{grid-template-columns:minmax(0,1fr)}
-.workspace.no-lib .library,.workspace.no-insp .inspector,.workspace.no-name .namecard,.workspace.no-tools .toolcol,.workspace.no-opts .toolopts{display:none!important}
+.workspace.no-lib .library,.workspace.no-insp.no-colours .inspector,.workspace.no-insp .inspector>:not(.colpanel),.workspace.no-layers .laypanel,.workspace.no-colours .colpanel,.workspace.no-lib.no-layers>.dock,.workspace.no-name .namecard,.workspace.no-tools .toolcol,.workspace.no-opts .toolopts{display:none!important}
 .workspace.no-tools .stagecard .stage{grid-column:1/-1}
 .relink{display:grid;gap:6px;border:1px solid var(--accent);background:#2b3a4f;border-radius:4px;padding:10px}.relink span{color:#c9d4e3;font-size:12px}
 .keys{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;font-size:12.5px;margin:8px 0}.keys kbd{font:600 11.5px var(--f-mono);background:#3d3d3d;border:1px solid #555;border-radius:3px;padding:1px 6px;justify-self:start}
@@ -693,7 +693,7 @@ details{border-color:#1a1a1a!important}
 /* ===== 3.2.0 workspace: tool strip | canvas | photos and layers | colours and settings, on rounded cards ===== */
 .dock{display:flex;flex-direction:column;gap:6px;min-height:0;min-width:0}
 .laypanel,.colpanel{background:var(--surface);border-radius:8px;padding:8px 10px}
-.laypanel{overflow:auto;flex:0 1 auto;max-height:48%}
+.laypanel{overflow:auto;flex:0 0 auto;max-height:85%;min-height:90px;resize:vertical;height:42%}
 .laypanel .group{border:0;padding:0;margin:0;background:none}.laypanel h3,.colpanel h3{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#bdbdbd;margin:0 0 6px}
 .colpanel{border-bottom:1px solid #1a1a1a;border-radius:8px 8px 0 0}
 .colrow{display:flex;gap:6px;align-items:center;margin-bottom:6px}
@@ -727,6 +727,7 @@ details{border-color:#1a1a1a!important}
   .workspace>.toolcol .tsep{width:1px;height:auto;margin:2px 3px;flex:none}.workspace>.toolcol button{flex:none}
   .swatches{grid-template-columns:repeat(7,minmax(0,1fr))}
 }
+.panelsw{display:flex;gap:2px;margin-right:6px}.panelsw svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6}.panelsw button[aria-pressed=false]{opacity:.4}.panelsw button[aria-pressed=true]{color:#fff}
 .pddlg input[type=color]{width:44px!important;height:28px;padding:2px!important;flex:none}
 </style>
 <div class="app">
@@ -735,7 +736,7 @@ details{border-color:#1a1a1a!important}
       <h1>Photo Desk <span class="ver" id="verBadge" title="Program version"></span></h1></div>
     <nav class="menubar" id="menubar" aria-label="Menu"></nav><input id="projName" class="projname" maxlength="80" placeholder="Untitled project" aria-label="Project name" autocomplete="off" spellcheck="false">
     <div class="topacts">
-      <span class="undobtns"><button class="btn ghost icon" id="undoBtn" type="button" title="Undo (Ctrl+Z)" aria-label="Undo" disabled>↶</button><button class="btn ghost icon" id="redoBtn" type="button" title="Redo (Ctrl+Y)" aria-label="Redo" disabled>↷</button></span>
+      <span class="panelsw" id="panelSw" role="group" aria-label="Panels"><button type="button" class="btn ghost icon" data-panel="lib" title="Hide or show: Photos" aria-label="Hide or show: Photos" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M4 18l5-5 3 3 3-3 5 5"/></svg></button><button type="button" class="btn ghost icon" data-panel="layers" title="Hide or show: Layers" aria-label="Hide or show: Layers" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 5-9 5-9-5z"/><path d="M3 14l9 5 9-5"/></svg></button><button type="button" class="btn ghost icon" data-panel="colours" title="Hide or show: Colours" aria-label="Hide or show: Colours" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="9" cy="9" r="1.5"/><circle cx="15" cy="9" r="1.5"/><circle cx="9.5" cy="14.5" r="1.5"/></svg></button><button type="button" class="btn ghost icon" data-panel="insp" title="Hide or show: Name, Retouch, Add label texts and Export" aria-label="Hide or show: Name, Retouch, Add label texts and Export" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></svg></button></span><span class="undobtns"><button class="btn ghost icon" id="undoBtn" type="button" title="Undo (Ctrl+Z)" aria-label="Undo" disabled>↶</button><button class="btn ghost icon" id="redoBtn" type="button" title="Redo (Ctrl+Y)" aria-label="Redo" disabled>↷</button></span>
       <button class="btn ghost" hidden id="projOpen" type="button" title="Open a saved project file">Open project</button>
       <button class="btn ghost" hidden id="projSave" type="button" title="Save photos, names and edits as one project file">Save project</button>
       <input type="file" id="projIn" accept=".pdproj,.mprproj,.zip,application/zip,application/json" hidden><input type="file" id="relinkFilesIn" accept="image/*,.heic,.heif" multiple hidden><input type="file" id="relinkDirIn" webkitdirectory directory multiple hidden>
@@ -891,7 +892,7 @@ details{border-color:#1a1a1a!important}
         <div class="group layers" id="layGroup"><h3>Layers</h3>
           <p class="note" style="margin:0 0 6px">Put a picture on top of the photo, for example a cut-out of an item that's missing. Click a layer here or on the photo to select it, then drag it, a corner to size it, or the round handle to turn it.</p>
           <ol class="laylist" id="layList" aria-label="Layers"></ol>
-          <div class="laybtns"><button type="button" class="btn small primary" id="layAdd">Add a layer…</button><button type="button" class="btn small" id="layDup" title="Duplicate layer (Ctrl+J)">Duplicate</button><button type="button" class="btn small" id="layDel" title="Delete layer">Delete</button><button type="button" class="btn small ib2" id="layUp" title="Bring forward (Ctrl+])" aria-label="Bring forward">↑</button><button type="button" class="btn small ib2" id="layDown" title="Send backward (Ctrl+[)" aria-label="Send backward">↓</button></div>
+          <div class="laybtns"><button type="button" class="btn small primary" id="layAdd">Add a picture…</button><button type="button" class="btn small" id="layEmpty" title="New empty layer to paint on">New empty layer</button><button type="button" class="btn small" id="layDup" title="Duplicate layer (Ctrl+J)">Duplicate</button><button type="button" class="btn small" id="layDel" title="Delete layer">Delete</button><button type="button" class="btn small ib2" id="layUp" title="Bring forward (Ctrl+])" aria-label="Bring forward">↑</button><button type="button" class="btn small ib2" id="layDown" title="Send backward (Ctrl+[)" aria-label="Send backward">↓</button></div>
           <div id="layOpts" class="layopts" hidden>
             <label class="sl2"><span>Size</span><input type="range" id="lay-s" min="2" max="300" step="1"><output id="lay-s-o"></output></label>
             <label class="sl2"><span>Turn</span><input type="range" id="lay-r" min="-180" max="180" step="1"><output id="lay-r-o"></output></label>
@@ -905,7 +906,7 @@ details{border-color:#1a1a1a!important}
             <label class="sl2"><span>Warmth</span><input type="range" id="lay-cw" min="-100" max="100" step="1"><output id="lay-cw-o"></output></label>
             <p class="note" style="margin:0">With this layer selected, the Eraser (E) rubs parts of it out and the Brush (B) brings them back. Rectangle (M), Lasso (L) and Magic wand (W) remove or keep whole areas. Crop (C) keeps only the part you frame.</p>
             <div class="laybtns"><button type="button" class="btn small" id="layClearE">Clear layer edits</button><button type="button" class="btn small" id="layColReset">Reset colour</button><button type="button" class="btn small" id="layClearK">Clear crop</button></div>
-            <div class="laybtns"><button type="button" class="btn small primary" id="layEditTx" hidden>Edit text…</button><button type="button" class="btn small" id="layFlip">Flip</button><button type="button" class="btn small" id="layCenter">Centre</button><button type="button" class="btn small" id="layFit">Reset size and turn</button></div>
+            <div class="layalign" id="layAlign" role="group" aria-label="Align the layer"><button type="button" class="btn small" data-al="left" title="Align left edges" aria-label="Align left edges"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v18"/><rect x="7" y="6" width="12" height="4"/><rect x="7" y="14" width="7" height="4"/></svg></button><button type="button" class="btn small" data-al="hcenter" title="Centre across" aria-label="Centre across"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18"/><rect x="5" y="6" width="14" height="4"/><rect x="8" y="14" width="8" height="4"/></svg></button><button type="button" class="btn small" data-al="right" title="Align right edges" aria-label="Align right edges"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3v18"/><rect x="5" y="6" width="12" height="4"/><rect x="10" y="14" width="7" height="4"/></svg></button><button type="button" class="btn small" data-al="top" title="Align top edges" aria-label="Align top edges"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18"/><rect x="6" y="7" width="4" height="12"/><rect x="14" y="7" width="4" height="7"/></svg></button><button type="button" class="btn small" data-al="vmiddle" title="Centre up and down" aria-label="Centre up and down"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18"/><rect x="6" y="5" width="4" height="14"/><rect x="14" y="8" width="4" height="8"/></svg></button><button type="button" class="btn small" data-al="bottom" title="Align bottom edges" aria-label="Align bottom edges"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18"/><rect x="6" y="5" width="4" height="12"/><rect x="14" y="10" width="4" height="7"/></svg></button><button type="button" class="btn small" data-al="center" title="Centre on the page" aria-label="Centre on the page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="1" stroke-dasharray="2 2"/><rect x="8" y="8" width="8" height="8"/></svg></button></div><div class="laybtns"><button type="button" class="btn small primary" id="layEditTx" hidden>Edit text…</button><button type="button" class="btn small" id="layFlip">Flip</button><button type="button" class="btn small" id="layCenter">Centre</button><button type="button" class="btn small" id="layFit">Reset size and turn</button></div>
           </div>
           <input type="file" id="layIn" accept="image/*,.heic,.heif" hidden>
         </div>
@@ -2769,7 +2770,7 @@ function cleanLayers(v){
   if(!Array.isArray(v))return [];const out=[],num=(x,a,b,d)=>{x=+x;return isFinite(x)?Math.max(a,Math.min(b,x)):d;};
   for(const l of v.slice(0,30)){if(!l||typeof l!=="object"||!LAY_ID.test(String(l.i||"")))continue;
     out.push({i:String(l.i),n:String(l.n||"Layer").replace(/[\u0000-\u001f<>"`]/g,"").slice(0,60),x:num(l.x,-1,2,.5),y:num(l.y,-1,2,.5),s:num(l.s,.01,4,.4),r:num(l.r,-360,360,0),o:num(l.o,0,100,100),f:l.f===true,c:l.c===true,t:num(l.t,1,100,30),h:l.h===true,
-      e:(typeof l.e==="string"&&l.e.length<=LAY_EMAX&&LAY_ERE.test(l.e))?l.e:"",cb:num(l.cb,-100,100,0),cc:num(l.cc,-100,100,0),cs:num(l.cs,-100,100,0),cw:num(l.cw,-100,100,0),mt:num(l.mt,0,100,0),k:(typeof l.k==="string"&&/^\d{1,4},\d{1,4},\d{1,4},\d{1,4}$/.test(l.k))?l.k:"",...(cleanTx(l.tx)?{tx:cleanTx(l.tx)}:{})});}
+      e:(typeof l.e==="string"&&l.e.length<=LAY_EMAX&&LAY_ERE.test(l.e))?l.e:"",cb:num(l.cb,-100,100,0),cc:num(l.cc,-100,100,0),cs:num(l.cs,-100,100,0),cw:num(l.cw,-100,100,0),mt:num(l.mt,0,100,0),k:(typeof l.k==="string"&&/^\d{1,4},\d{1,4},\d{1,4},\d{1,4}$/.test(l.k))?l.k:"",...(cleanTx(l.tx)?{tx:cleanTx(l.tx)}:{}),...(/^[pgsf]$/.test(l.d||"")?{d:l.d}:{})});}
   return out;
 }
 let selLayer=null;
@@ -2890,17 +2891,17 @@ function drawLayerUI(){
   const t=previewTarget();$("#layGroup").classList.toggle("off",!t);
   list.innerHTML=[...L].reverse().map(l=>{const r=LAY.get(l.i);return `<li class="${l.i===selLayer?"sel":""}${l.h?" off":""}" data-lay="${l.i}"><button type="button" class="eye" data-eye="${l.i}" title="${l.h?"Show":"Hide"} layer" aria-label="${l.h?"Show":"Hide"} ${esc(l.n)}">${l.h?"◌":"●"}</button>${r&&r.data?`<img alt="" src="${r.data}">`:`<span class="lbg">?</span>`}<span class="lname">${esc(l.n)}</span></li>`;}).join("")
     +`<li class="${selLayer?"":"sel"}" data-lay=""><span></span><span class="lbg">Photo</span><span class="lname">The photo</span></li>`;
-  const on=!!curLayer();["#layDup","#layDel","#layUp","#layDown"].forEach(s=>$(s).disabled=!on);$("#layAdd").disabled=!t;
+  const on=!!curLayer();["#layDup","#layDel","#layUp","#layDown"].forEach(s=>$(s).disabled=!on);$("#layAdd").disabled=!t;$("#layEmpty").disabled=!t;
   drawLayOpts();placeLayBox();
 }
 function drawLayOpts(){const l=curLayer(),o=$("#layOpts");o.hidden=!l;if(!l)return;
   const set=(k,v,txt)=>{const i=$("#lay-"+k);if(document.activeElement!==i)i.value=v;$("#lay-"+k+"-o").textContent=txt;};
   set("s",Math.round(l.s*100),Math.round(l.s*100)+"%");for(const k of ["cb","cc","cs","cw"])set(k,l[k]||0,(l[k]>0?"+":"")+(l[k]||0));set("mt",l.mt||0,(l.mt||0)+"%");$("#layClearE").disabled=!l.e;$("#layClearK").disabled=!l.k;set("r",Math.round(l.r),Math.round(l.r)+"°");set("o",Math.round(l.o),Math.round(l.o)+"%");set("t",Math.round(l.t),Math.round(l.t));
-  $("#layEditTx").hidden=!l.tx;$("#lay-cut").closest("label").hidden=!!l.tx;
+  $("#layEditTx").hidden=!l.tx;$("#lay-cut").closest("label").hidden=!!(l.tx||l.d);
   $("#lay-cut").checked=l.c;const r=LAY.get(l.i);$("#lay-cut").disabled=!!(r&&r.alpha);$("#layTolRow").hidden=!l.c||!!(r&&r.alpha);}
 function placeLayBox(){
   const box=$("#layBox"),cv=$("#rtCanvas"),M=cv._map,l=curLayer();
-  if(!l||l.h||!M||cv.hidden||cropOn||shapeOn||brushMode||layCropOn||$("#rtCompare").checked){box.hidden=true;return;}
+  if(!l||l.h||!M||cv.hidden||cropOn||shapeOn||brushMode||layCropOn||DRAW_T.includes(pickTool)||$("#rtCompare").checked){box.hidden=true;return;}
   const rec=LAY.get(l.i);if(!rec||!rec.w){box.hidden=true;layerRec(l.i).then(r=>{if(r)placeLayBox();});return;}
   const rc=cv.getBoundingClientRect(),sr=$("#stage").getBoundingClientRect(),k=rc.width/cv.width;
   const w=l.s*M.cw*k,h=w*rec.h/rec.w,cx=rc.left-sr.left+l.x*M.cw*k,cy=rc.top-sr.top+l.y*M.ch*(rc.height/cv.height);
@@ -2934,7 +2935,7 @@ function layPaintDraw(){const P=layPaint,cv=$("#rtCanvas");if(!P)return;const g=
   g.restore();}
 function layAddEdit(seg){const l=curLayer();if(!l)return;const e=(l.e||"")+seg;if(e.length>LAY_EMAX){status("That's as many edits as one layer can hold. Use Clear layer edits first.","bad");schedulePreview();return;}layPatch({e});}
 function initLayers(){
-  $("#layAdd").onclick=layAddPick;$("#layIn").addEventListener("change",e=>{const f=e.target.files[0];e.target.value="";layAddFile(f);});
+  $("#layAdd").onclick=layAddPick;$("#layEmpty").onclick=layAddEmpty;$("#layIn").addEventListener("change",e=>{const f=e.target.files[0];e.target.value="";layAddFile(f);});
   $("#layDup").onclick=layDup;$("#layDel").onclick=layDel;$("#layUp").onclick=()=>layMove(1);$("#layDown").onclick=()=>layMove(-1);
   $("#layFlip").onclick=()=>layPatch({f:!curLayer().f});$("#layCenter").onclick=()=>layPatch({x:.5,y:.5});$("#layFit").onclick=()=>layPatch({s:.4,r:0});
   $("#layList").addEventListener("click",e=>{const eye=e.target.closest("[data-eye]");if(eye){const id=eye.dataset.eye;setLayers(layersOf(form).map(l=>l.i===id?{...l,h:!l.h}:l));return;}
@@ -2974,7 +2975,11 @@ function initLayers(){
   document.addEventListener("pointermove",e=>{if(layPaint){const P=layPaint;P.x1=e.clientX;P.y1=e.clientY;if(P.shape!=="rect"){const q=layLocal(e,P.l),L=P.pts[P.pts.length-1];if(q&&Math.hypot(q.X-L.X,q.Y-L.Y)>=2)P.pts.push(q);}layPaintDraw();return;}
     if(!drag)return;const D=drag,l=D.l;let patch;
     if(D.mode==="move"){patch={x:l.x+(e.clientX-D.x)/D.rc.width*D.cv.width/D.M.cw,y:l.y+(e.clientY-D.y)/D.rc.height*D.cv.height/D.M.ch};
-      if(!e.altKey){for(const k of ["x","y"])if(Math.abs(patch[k]-.5)<.012)patch[k]=.5;}} // snaps to the middle; hold Alt to move freely
+      const rec=LAY.get(l.i);let gx=null,gy=null;
+      if(!e.altKey&&rec&&rec.w){const {hw,hh}=layHalf(l,rec,D.M),T=.012; // snaps to the middle and the edges; hold Alt to move freely
+        for(const [v,at] of [[.5,.5],[hw,0],[1-hw,1]])if(gx==null&&Math.abs(patch.x-v)<T){patch.x=v;gx=at;}
+        for(const [v,at] of [[.5,.5],[hh,0],[1-hh,1]])if(gy==null&&Math.abs(patch.y-v)<T){patch.y=v;gy=at;}}
+      showGuides(gx,gy);}
     else if(D.mode==="size"){const d=Math.hypot(e.clientX-D.cx,e.clientY-D.cy);patch={s:Math.max(.01,Math.min(4,l.s*d/D.d0))};}
     else{let a=l.r+(Math.atan2(e.clientY-D.cy,e.clientX-D.cx)-D.a0)*180/Math.PI;if(e.shiftKey)a=Math.round(a/15)*15;a=((a+540)%360)-180;patch={r:Math.round(a*10)/10};}
     layPatch(patch,true);});
@@ -2986,7 +2991,7 @@ function initLayers(){
       if(P.shape==="rect"||P.shape==="lasso"){if(pts.length<3){schedulePreview();return;}layAddEdit(`${P.m}0:${pts.map(q=>q.u+","+q.v).join(",")};`);}
       else layAddEdit(`${P.m}${P.size}:${pts.map(q=>q.u+","+q.v).join(",")};`);
       return;}
-    if(!drag)return;drag=null;const l=curLayer();if(l)setLayers([...layersOf(form)]);};
+    if(!drag)return;drag=null;showGuides(null,null);const l=curLayer();if(l)setLayers([...layersOf(form)]);};
   document.addEventListener("pointerup",end);document.addEventListener("pointercancel",end);
   box.addEventListener("wheel",e=>{if(e.ctrlKey||e.metaKey)return;const l=curLayer();if(!l)return;e.preventDefault();e.stopPropagation();layPatch({s:Math.max(.01,Math.min(4,l.s*(e.deltaY<0?1.04:1/1.04)))});},{passive:false});
   document.addEventListener("keydown",e=>{if(e.key==="Escape"&&layCropOn){setTool("pointer");return;}const l=curLayer();if(!l||posOn||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)||document.querySelector("dialog[open]"))return;
@@ -3141,6 +3146,84 @@ function initWorkspace(){
   txtLast={...txtLast,c:colours.text};drawColours();
 }
 
+/* ---------- Drawing tools (paint brush, gradient, shapes) and layer alignment ---------- */
+// each stroke, shape or gradient becomes its own layer; paint strokes join the selected paint layer
+const DRAW_T=["paint","grad","shape","fill"];
+let drawOpt={size:8,shape:"rect",fill:false,grad:"linear",to:"clear",area:"page",ftol:32};
+try{const v=JSON.parse(localStorage.getItem("mpr-draw")||"null");if(v&&typeof v==="object"){if(+v.size>=1&&+v.size<=100)drawOpt.size=+v.size;if(["line","arrow","rect","ellipse"].includes(v.shape))drawOpt.shape=v.shape;drawOpt.fill=v.fill===true;if(v.grad==="radial")drawOpt.grad="radial";if(v.to==="page")drawOpt.to="page";if(v.area==="same")drawOpt.area="same";if(+v.ftol>=1&&+v.ftol<=120)drawOpt.ftol=+v.ftol;}}catch(e){}
+function saveDraw(){try{localStorage.setItem("mpr-draw",JSON.stringify(drawOpt));}catch(e){}}
+let drawing=null;
+const newLayId=()=>(Date.now().toString(36)+Math.random().toString(36).slice(2,8)).slice(0,20);
+function drawRender(g,W,H,d){ // d.p: points as fractions of the frame
+  const P=d.p.map(([x,y])=>[x*W,y*H]),lw=Math.max(1,d.lw*W);g.save();g.lineCap=g.lineJoin="round";g.strokeStyle=g.fillStyle=d.c;g.lineWidth=lw;
+  if(d.t==="fill"){if(d.mask){g.imageSmoothingEnabled=true;g.drawImage(d.mask,0,0,W,H);g.globalCompositeOperation="source-in";}g.fillRect(0,0,W,H);}
+  else if(d.t==="paint"){g.beginPath();P.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));if(P.length===1)g.lineTo(P[0][0]+.01,P[0][1]);g.stroke();}
+  else if(P.length>1){const a=P[0],b=P[P.length-1];
+    if(d.t==="grad"){const gr=d.g==="radial"?g.createRadialGradient(a[0],a[1],0,a[0],a[1],Math.max(1,Math.hypot(b[0]-a[0],b[1]-a[1]))):g.createLinearGradient(a[0],a[1],b[0],b[1]);
+      gr.addColorStop(0,d.c);gr.addColorStop(1,d.c2);g.fillStyle=gr;g.fillRect(0,0,W,H);}
+    else{const sh=d.s;g.beginPath();
+      if(sh==="rect")g.rect(Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.abs(b[0]-a[0]),Math.abs(b[1]-a[1]));
+      else if(sh==="ellipse")g.ellipse((a[0]+b[0])/2,(a[1]+b[1])/2,Math.abs(b[0]-a[0])/2,Math.abs(b[1]-a[1])/2,0,0,Math.PI*2);
+      else{g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);}
+      if(d.f&&(sh==="rect"||sh==="ellipse"))g.fill();else g.stroke();
+      if(sh==="arrow"){const an=Math.atan2(b[1]-a[1],b[0]-a[0]),hl=Math.max(lw*3.5,W*.02);g.beginPath();g.moveTo(b[0],b[1]);
+        g.lineTo(b[0]-hl*Math.cos(an-.45),b[1]-hl*Math.sin(an-.45));g.lineTo(b[0]-hl*Math.cos(an+.45),b[1]-hl*Math.sin(an+.45));g.closePath();g.fill();}}}
+  g.restore();}
+function alphaBox(c){const W=c.width,H=c.height,d=c.getContext("2d").getImageData(0,0,W,H).data;let x0=W,y0=H,x1=-1,y1=-1;
+  for(let y=0;y<H;y++){const r=y*W*4;for(let x=0;x<W;x++)if(d[r+x*4+3]){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;y1=y;}}
+  return x1<0?null:{x:x0,y:y0,w:x1-x0+1,h:y1-y0+1};}
+function drawPt(e){const cv=$("#rtCanvas"),M=cv._map,rc=cv.getBoundingClientRect();return [(e.clientX-rc.left)/rc.width*cv.width/M.cw,(e.clientY-rc.top)/rc.height*cv.height/M.ch];}
+function drawPreview(){const d=drawing,cv=$("#rtCanvas"),M=cv._map;if(!d||!M)return;const g=cv.getContext("2d");g.drawImage(d.snap,0,0);g.save();g.beginPath();g.rect(0,0,M.cw,M.ch);g.clip();drawRender(g,M.cw,M.ch,d);g.restore();}
+async function drawCommit(d){
+  const M=$("#rtCanvas")._map;if(!M)return;const pw=await photoW(),ph=pw*M.ch/M.cw,k=Math.min(1,2000/Math.max(pw,ph)),W=Math.max(1,Math.round(pw*k)),H=Math.max(1,Math.round(ph*k));
+  const L=[...layersOf(form)];let base=null;const cur=curLayer();
+  if(d.t==="paint"&&cur&&cur.d==="p"&&!cur.r&&!cur.f){const rec=await layerRec(cur.i);if(rec&&rec.w)base={l:cur,rec};}
+  if(!base&&L.length>=30){status("A photo can have up to 30 layers. Delete some layers first.","bad");schedulePreview();return;}
+  const c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d");
+  if(base){const l=base.l,pic=base.rec.lastPic||base.rec.src,w=l.s*W,h=w*base.rec.h/base.rec.w;g.drawImage(pic,l.x*W-w/2,l.y*H-h/2,w,h);}
+  drawRender(g,W,H,d);const b=alphaBox(c);if(!b){c.width=c.height=0;schedulePreview();return;}
+  const o=document.createElement("canvas");o.width=b.w;o.height=b.h;o.getContext("2d").drawImage(c,-b.x,-b.y);c.width=c.height=0;const data=o.toDataURL("image/png");o.width=o.height=0;
+  const id=newLayId(),n=base?base.l.n:d.t==="paint"?"Paint":d.t==="fill"?"Fill":d.t==="grad"?"Gradient":{line:"Line",arrow:"Arrow",rect:"Rectangle",ellipse:"Ellipse"}[d.s];
+  LAY.set(id,{n,data});try{await tx_put(id,n,data);}catch(e){}await layerRec(id);
+  const pos={x:(b.x+b.w/2)/W,y:(b.y+b.h/2)/H,s:Math.max(.01,Math.min(4,b.w/W))};
+  if(base){const i=L.findIndex(x=>x.i===base.l.i);L[i]={...base.l,i:id,...pos,e:"",k:"",cb:0,cc:0,cs:0,cw:0,mt:0};}
+  else L.push({i:id,n,...pos,r:0,o:100,f:false,c:false,t:30,h:false,e:"",cb:0,cc:0,cs:0,cw:0,k:"",mt:0,d:d.t[0]});
+  selLayer=id;showEdited();setLayers(L);}
+function initDraw(){
+  const cv=$("#rtCanvas");
+  cv.addEventListener("pointerdown",e=>{const t=curTool();if(!DRAW_T.includes(t)||e.button>0||spaceDown||handLock)return;const M=cv._map;if(!M)return;e.preventDefault();e.stopImmediatePropagation();
+    if(t==="fill"){const q=drawPt(e);if(q[0]<0||q[0]>1||q[1]<0||q[1]>1)return;let mask=null;
+      if(drawOpt.area==="same"){const fc=document.createElement("canvas");fc.width=Math.round(M.cw);fc.height=Math.round(M.ch);fc.getContext("2d").drawImage(cv,0,0);mask=layWand(fc,q[0]*fc.width,q[1]*fc.height,drawOpt.ftol);fc.width=fc.height=0;}
+      drawCommit({t,c:colours.text,mask,p:[q],lw:0}).then(()=>{if(mask)mask.width=mask.height=0;status(drawOpt.area==="same"?"Filled the area on its own layer. Lower the layer's opacity or move it down in the Layers panel if needed.":"Filled the page on its own layer. Move it down in the Layers panel to put it behind other layers.","ok");});return;}
+    const snap=document.createElement("canvas");snap.width=cv.width;snap.height=cv.height;snap.getContext("2d").drawImage(cv,0,0);
+    drawing={t,s:drawOpt.shape,f:drawOpt.fill,g:drawOpt.grad,c:colours.text,c2:drawOpt.to==="page"?colours.page:colours.text+"00",lw:drawOpt.size/500,p:[drawPt(e)],snap};
+    try{cv.setPointerCapture(e.pointerId);}catch(_){}drawPreview();},true);
+  cv.addEventListener("pointermove",e=>{if(!drawing)return;const q=drawPt(e);if(drawing.t==="paint")drawing.p.push(q);else drawing.p[1]=q;drawPreview();});
+  const end=async()=>{const d=drawing;if(!d)return;drawing=null;d.snap.width=d.snap.height=0;const a=d.p[0],b=d.p[d.p.length-1];
+    if(d.t!=="paint"&&(d.p.length<2||Math.hypot(b[0]-a[0],b[1]-a[1])<.005)){schedulePreview();return;}await drawCommit(d);};
+  cv.addEventListener("pointerup",end);cv.addEventListener("pointercancel",end);
+  $("#toolOpts").addEventListener("click",e=>{const b=e.target.closest("[data-dk]");if(!b)return;drawOpt[b.dataset.dk]=b.dataset.v;saveDraw();
+    b.parentElement.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));});
+  $("#toolOpts").addEventListener("input",e=>{const k=e.target.dataset.opt;if(k==="dsize"){drawOpt.size=+e.target.value;$("#toolOpts").querySelector('[data-optv="dsize"]').textContent=drawOpt.size;saveDraw();}
+    else if(k==="dfill"){drawOpt.fill=e.target.checked;saveDraw();}
+    else if(k==="ftol"){drawOpt.ftol=+e.target.value;$("#toolOpts").querySelector('[data-optv="ftol"]').textContent=drawOpt.ftol;saveDraw();}});
+  $("#layAlign").addEventListener("click",e=>{const b=e.target.closest("[data-al]");if(b)layAlign(b.dataset.al);});
+}
+async function layAddEmpty(){const M=$("#rtCanvas")._map;if(!previewTarget()||!M){status("Select a photo first.","bad");return;}const L=[...layersOf(form)];if(L.length>=30){status("A photo can have up to 30 layers. Delete some layers first.","bad");return;}
+  const pw=await photoW(),ph=pw*M.ch/M.cw,k=Math.min(1,2000/Math.max(pw,ph)),c=document.createElement("canvas");c.width=Math.max(1,Math.round(pw*k));c.height=Math.max(1,Math.round(ph*k));const data=c.toDataURL("image/png");c.width=c.height=0;
+  let n2=1;while(L.some(l=>l.n==="Layer "+n2))n2++;const id=newLayId(),n="Layer "+n2;LAY.set(id,{n,data});try{await tx_put(id,n,data);}catch(e){}await layerRec(id);
+  L.push({i:id,n,x:.5,y:.5,s:1,r:0,o:100,f:false,c:false,t:30,h:false,e:"",cb:0,cc:0,cs:0,cw:0,k:"",mt:0,d:"p"});selLayer=id;showEdited();setLayers(L);
+  status(`Added the empty layer “${n}”. The Paint brush (P) paints on it while it is selected.`,"ok");}
+function layHalf(l,rec,M){ // half the turned layer's outer box, as fractions of the frame
+  const w=l.s*M.cw,h=w*rec.h/rec.w,a=l.r*Math.PI/180,W=Math.abs(w*Math.cos(a))+Math.abs(h*Math.sin(a)),H=Math.abs(w*Math.sin(a))+Math.abs(h*Math.cos(a));return {hw:W/2/M.cw,hh:H/2/M.ch};}
+async function layAlign(k){const l=curLayer(),M=$("#rtCanvas")._map;if(!l){status("Select a layer first.","bad");return;}const rec=await layerRec(l.i);if(!rec||!rec.w||!M)return;const {hw,hh}=layHalf(l,rec,M);
+  const p={left:{x:hw},hcenter:{x:.5},right:{x:1-hw},top:{y:hh},vmiddle:{y:.5},bottom:{y:1-hh},center:{x:.5,y:.5}}[k];if(p){showEdited();layPatch(p);}}
+function showGuides(gx,gy){const st=$("#stage"),cv=$("#rtCanvas"),M=cv._map;for(const [id,v] of [["guideV",gx],["guideH",gy]]){let el=document.getElementById(id);
+  if(v==null||!M){if(el)el.hidden=true;continue;}if(!el){el=document.createElement("div");el.id=id;el.className="guide";st.append(el);}
+  const rc=cv.getBoundingClientRect(),sr=st.getBoundingClientRect(),kx=rc.width/cv.width,ky=rc.height/cv.height;
+  if(id==="guideV"){el.style.left=(rc.left-sr.left+v*M.cw*kx)+"px";el.style.top=(rc.top-sr.top)+"px";el.style.height=(M.ch*ky)+"px";el.style.width="";}
+  else{el.style.top=(rc.top-sr.top+v*M.ch*ky)+"px";el.style.left=(rc.left-sr.left)+"px";el.style.width=(M.cw*kx)+"px";el.style.height="";}el.hidden=false;}}
+
 /* ---------- Customise name parts ---------- */
 function partsChanged(){saveScheme();applyScheme();buildFields();syncForm();renderMyCodes();renderPreview();renderList();drawPartsDlg();}
 function updPartsInfo(){const n=scheme.parts.filter(p=>p.on).length,i=$("#partsInfo");if(i)i.textContent=`${n} part${n!==1?"s":""} in use`;}
@@ -3191,14 +3274,15 @@ function selectAllPhotos(){selected=new Set(photos.map(p=>p.id));if(selected.siz
 function deselectAll(){selected.clear();renderPreview();renderList();updateSaveBtn();}
 function invertSel(){selected=new Set(photos.filter(p=>!selected.has(p.id)).map(p=>p.id));if(selected.size===1){select([...selected][0],false);return;}renderPreview();renderList();updateSaveBtn();}
 function selectFolder(f){selected=new Set(photos.filter(p=>(p.folder||"")===f).map(p=>p.id));if(selected.size===1){select([...selected][0],false);return;}renderPreview();renderList();updateSaveBtn();}
-const PANELS=[["lib","Photos"],["insp","Name, Retouch, Add label texts and Export"],["name","File name bar"],["tools","Tools"],["opts","Options bar"]];
+const PANELS=[["lib","Photos"],["layers","Layers"],["colours","Colours"],["insp","Name, Retouch, Add label texts and Export"],["name","File name bar"],["tools","Tools"],["opts","Options bar"]];
 let hidden=new Set();try{hidden=new Set(JSON.parse(localStorage.getItem("mpr-panels")||"[]").filter(x=>PANELS.some(p=>p[0]===x)));}catch(e){}
-function applyPanels(){const w=document.querySelector(".workspace");PANELS.forEach(([k])=>w.classList.toggle("no-"+k,hidden.has(k)));try{localStorage.setItem("mpr-panels",JSON.stringify([...hidden]));}catch(e){}requestAnimationFrame(()=>applyZoom());}
+function applyPanels(){const w=document.querySelector(".workspace");syncPanelSw();PANELS.forEach(([k])=>w.classList.toggle("no-"+k,hidden.has(k)));try{localStorage.setItem("mpr-panels",JSON.stringify([...hidden]));}catch(e){}requestAnimationFrame(()=>applyZoom());}
 function togglePanel(k){hidden.has(k)?hidden.delete(k):hidden.add(k);applyPanels();}
+function syncPanelSw(){document.querySelectorAll("#panelSw [data-panel]").forEach(b=>b.setAttribute("aria-pressed",String(!hidden.has(b.dataset.panel))));}
 let tabAll=null;
-function toggleAllPanels(){if(tabAll){hidden=tabAll;tabAll=null;}else{tabAll=new Set(hidden);hidden=new Set(["lib","insp","name"]);}applyPanels();}
+function toggleAllPanels(){if(tabAll){hidden=tabAll;tabAll=null;}else{tabAll=new Set(hidden);hidden=new Set(["lib","layers","colours","insp","name"]);}applyPanels();}
 function openRt(sec,tab="edit"){
-  if(sec==="layers"){if(hidden.has("insp"))togglePanel("insp");showTab(tab);const g=$("#layGroup");if(g)g.scrollIntoView({block:"nearest",behavior:"smooth"});return;}
+  if(sec==="layers"){if(hidden.has("layers"))togglePanel("layers");showTab(tab);const g=$("#layGroup");if(g)g.scrollIntoView({block:"nearest",behavior:"smooth"});return;}
   if(hidden.has("insp"))togglePanel("insp");showTab(tab);
   const ds=[...document.querySelectorAll(`#pane-${tab} details`)];const d=ds.find(x=>x.querySelector("summary")&&x.querySelector("summary").textContent.toLowerCase().includes(sec));
   if(d){d.open=true;d.scrollIntoView({block:"nearest",behavior:"smooth"});}}
@@ -3262,6 +3346,7 @@ const MENUS=()=>[
   {l:"Reset all retouching",a:()=>{applyRt(PRESETS.reset||{...RT_DEF});},on:has}]],
  ["Layer",[
   {l:"New layer from a picture…",k:"Ctrl+Shift+N",a:()=>layAddPick(),on:has},
+  {l:"New empty layer",a:()=>layAddEmpty(),on:has},
   {l:"New text layer…",k:"X",a:()=>openTextDlg(),on:has},
   {l:"Edit text…",a:()=>openTextDlg({id:curLayer().i}),on:()=>!!(curLayer()&&curLayer().tx)},
   {l:"Duplicate layer",k:"Ctrl+J",a:()=>layDup(),on:()=>!!curLayer()},
@@ -3275,7 +3360,13 @@ const MENUS=()=>[
   {l:"Flip layer",a:()=>layPatch({f:!curLayer().f}),on:()=>!!curLayer()},
   {l:"Match colour to the photo",a:()=>layPatch({mt:curLayer().mt>0?0:80}),chk:()=>!!(curLayer()&&curLayer().mt>0),on:()=>!!curLayer()},
   {l:"Match all layers to the photo",a:()=>matchAll(80),on:()=>layersOf(form).length>0},
-  {l:"Centre layer",a:()=>layPatch({x:.5,y:.5}),on:()=>!!curLayer()},
+  {l:"Centre layer on the page",a:()=>layAlign("center"),on:()=>!!curLayer()},
+  {l:"Align left edge",a:()=>layAlign("left"),on:()=>!!curLayer()},
+  {l:"Centre across",a:()=>layAlign("hcenter"),on:()=>!!curLayer()},
+  {l:"Align right edge",a:()=>layAlign("right"),on:()=>!!curLayer()},
+  {l:"Align top edge",a:()=>layAlign("top"),on:()=>!!curLayer()},
+  {l:"Centre up and down",a:()=>layAlign("vmiddle"),on:()=>!!curLayer()},
+  {l:"Align bottom edge",a:()=>layAlign("bottom"),on:()=>!!curLayer()},
   "-",
   {l:"Select the photo (no layer)",a:()=>selLayerSet(null),on:()=>!!curLayer()},
   {l:"Layers panel…",a:()=>{openRt("layers");},on:has}]],
@@ -3325,7 +3416,7 @@ function buildMenu(items,x,y,level){
   m.style.left=Math.max(0,Math.min(x,innerWidth-r.width-4))+"px";m.style.top=Math.max(0,Math.min(y,innerHeight-r.height-4))+"px";return m;
 }
 function openMenu(i){closeMenus();const bar=$("#menubar"),b=bar.children[i];if(!b)return;const r=b.getBoundingClientRect();buildMenu(MENUS()[i][1],r.left,r.bottom+2,0);b.setAttribute("aria-expanded","true");menuOpen=i;}
-const HELP_HTML="<section id=\"h-start\"><h3>1. Getting started</h3>\n<p>Photo Desk runs in your browser (Chrome or Edge works best). Your photos never leave your computer. Nothing is uploaded.</p>\n<p>The screen has these parts:</p>\n<ul><li><b>Menu bar</b> at the top: every command, with its keyboard shortcut. Below it, the <b>options bar</b> shows the settings of the current tool.</li>\n<li><b>Tool strip</b> on the left edge, and the <b>photo</b> in the middle.</li>\n<li><b>Photos</b> and <b>Layers</b> panels: all the photos in your project, and the layers of the open photo.</li>\n<li><b>Colours</b> panel and the settings panel with four tabs: <b>Name</b>, <b>Retouch</b>, <b>Add label texts</b> and <b>Export</b>.</li></ul>\n<p>On a phone the parts are stacked in one column.</p>\n<p>Your work is kept automatically. If you close the page, press <b>Continue</b> next time to pick up where you left off.</p></section>\n\n<section id=\"h-add\"><h3>2. Add your photos</h3>\n<ol><li>Choose <b>File \u203a Add photos\u2026</b> (Ctrl+Shift+O), or <b>File \u203a Add a folder of photos\u2026</b>. You can also drag photos onto the page.</li>\n<li>Click a photo in the list to open it. Ctrl-click or Shift-click selects several.</li>\n<li>To sort photos, make folders with <b>Edit \u203a New folder\u2026</b>. Exports keep the folders.</li></ol>\n<p class=\"tip\">Ctrl+A selects all photos, Ctrl+D deselects, Ctrl+J duplicates a photo and Delete removes it from the list. Your original files are never changed.</p></section>\n\n<section id=\"h-name\"><h3>3. Name your photos</h3>\n<p>A new name is built from <b>name parts</b> that you decide yourself, for example Client, Product, Colour and Angle.</p>\n<ol><li>Choose <b>Edit \u203a Customise name parts\u2026</b>. Add your parts, tick the ones to use, drag them into order and pick the separator (space, _ , - or .).</li>\n<li>On the <b>Name</b> tab, pick a value for each part. Use <b>+ Add a new entry\u2026</b> to add a value to a list. It is remembered next time.</li>\n<li>The new name is shown under the photo and in the list straight away.</li></ol>\n<p>Every list starts at <b>None</b>, which leaves that part out. If every part is None, the photo keeps its original name.</p>\n<p>To use your own words instead, type or paste any name in <b>Type or paste a name</b>. Names you have used are kept under <b>Edit \u203a Use a saved name\u2026</b>.</p>\n<p class=\"tip\">If two photos get the same name, the second one becomes \u201cname (2)\u201d.</p></section>\n\n<section id=\"h-edit\"><h3>4. Retouch a photo</h3>\n<ol><li>Select a photo and open the <b>Retouch</b> tab.</li>\n<li>Start with a <b>Quick fix</b>, such as Auto fix colour, White background or Web ready. Then fine-tune in the sections below:\n<ul><li><b>Colour correction:</b> exposure, contrast, highlights, shadows, saturation, warmth and sharpening.</li>\n<li><b>Background:</b> keep it, clean it up, or replace it with fabric, grey canvas, a plain colour, your own picture or transparency. Edge sensitivity controls how much is cut away.</li>\n<li><b>Size, crop and rotate:</b> the output size (for example Square post 1080 \u00d7 1080), the margin, straightening and flipping.</li></ul></li>\n<li>Untick <b>Show original</b> (or press \\) to see the result, and tick it again to compare.</li>\n<li>Press <b>Save edits</b> (Ctrl+Enter). Nothing is changed until you do.</li></ol>\n<p class=\"tip\">To give other photos the same look, use <b>Edit \u203a Copy edits</b> (Ctrl+Shift+C). Then select the other photos and use <b>Paste edits</b> (Ctrl+Shift+V). Ctrl+Z undoes any step.</p></section>\n\n<section id=\"h-tools\"><h3>5. Use the tools</h3>\n<p>The tools are in the column next to the photo. Each one has a key:</p>\n<table><tr><td><kbd>Esc</kbd></td><td>Pointer: select a layer or the photo</td></tr>\n<tr><td><kbd>V</kbd></td><td>Move and resize the subject</td></tr>\n<tr><td><kbd>X</kbd></td><td>Text: click to add text, click a text to change it</td></tr>\n<tr><td><kbd>M</kbd> <kbd>L</kbd> <kbd>W</kbd></td><td>Rectangle, Lasso and Magic wand: remove or keep an area</td></tr>\n<tr><td><kbd>C</kbd></td><td>Crop</td></tr>\n<tr><td><kbd>T</kbd></td><td>Warp the subject</td></tr>\n<tr><td><kbd>I</kbd></td><td>Eyedropper: use a colour from the photo as the background</td></tr>\n<tr><td><kbd>J</kbd></td><td>Spot healing: remove specks and marks</td></tr>\n<tr><td><kbd>S</kbd></td><td>Clone stamp: Alt-click the source, then paint</td></tr>\n<tr><td><kbd>B</kbd> <kbd>E</kbd></td><td>Brush brings parts back, and Eraser rubs parts out</td></tr>\n<tr><td><kbd>H</kbd> / Space</td><td>Hand: move around a zoomed photo</td></tr>\n<tr><td><kbd>Z</kbd></td><td>Zoom (Alt-click zooms out)</td></tr></table>\n<p>The options bar above the photo shows the settings of the current tool. <kbd>[</kbd> and <kbd>]</kbd> change the brush size.</p></section>\n\n<section id=\"h-layers\"><h3>6. Add a layer (a picture on top)</h3>\n<p>When the photo is missing something, you can place a cut-out of another picture on top of it.</p>\n<ol><li>Choose <b>Layer \u203a New layer from a picture\u2026</b> (Ctrl+Shift+N), or press <b>Add a layer</b> at the top of the Retouch tab.</li>\n<li>Its plain background is removed automatically. If too much or too little is removed, change <b>Edge sensitivity</b>.</li>\n<li>Drag the layer to move it, drag a corner to size it and drag the round handle to turn it. The arrow keys nudge it.</li>\n<li>To select a layer, click it with the Pointer (Esc) or in the Layers list. Click outside the layers to select the photo again.</li>\n<li>Edit the selected layer with Eraser and Brush, the Rectangle, Lasso and Magic wand, or Crop (C).</li>\n<li>To make it blend in, press <b>Match the photo's colour</b>, or adjust its brightness, contrast, saturation and warmth. <b>Layer \u203a Match all layers to the photo</b> does every layer at once.</li></ol>\n<p class=\"tip\">Layers take effect immediately and are saved with the project. Ctrl+] and Ctrl+[ change their order, the eye button hides a layer, and Delete removes the selected layer.</p></section>\n\n<section id=\"h-label\"><h3>7. Add a label bar (optional)</h3>\n<p>On the <b>Add label texts</b> tab, tick <b>Add a label bar</b>. Then type a title, pick a colour and add the texts to show. The bar is added under the photo, only on the exported file.</p></section>\n\n<section id=\"h-export\"><h3>8. Export</h3>\n<ol><li>Open the <b>Export</b> tab, or the <b>File</b> menu.</li>\n<li>Choose the file type (JPG, PNG, WebP, AVIF, TIFF, BMP, GIF, PDF or the same as the original) and the maximum file size.</li>\n<li>Choose one of these:\n<ul><li><b>Photos + Excel list (.zip)</b> (Ctrl+E): every photo with its new name, plus an Excel list with thumbnails and links.</li>\n<li><b>Photos only</b> (Ctrl+Shift+E): saves the photos into a folder you pick.</li>\n<li><b>Excel list only</b>.</li></ul></li></ol>\n<p class=\"tip\">Exported photos have hidden data such as GPS location removed.</p></section>\n\n<section id=\"h-proj\"><h3>9. Save and open projects</h3>\n<ul><li><b>File \u203a Save project</b> (Ctrl+S) saves a small .pdproj file with the names, edits, folders and layers, but not the photos. When you open it later, point to the photo folder and the photos are found by file name.</li>\n<li><b>File \u203a Save project with photos\u2026</b> (Ctrl+Alt+S) saves everything in one file, which is handy for moving the work to another computer.</li>\n<li><b>File \u203a Open file\u2026</b> (Ctrl+O) opens either kind to carry on editing, or opens pictures.</li></ul></section>\n\n<section id=\"h-new\"><h3>New file and text</h3>\n<ol><li>Choose <b>File \u203a New file\u2026</b> (Ctrl+Alt+N). The size is the same as the open photo, or pick a ready size (square, story, Full HD, A4 and more) or type your own. Choose a white, black, see-through or coloured background, then <b>Create</b>. The blank page is added to the Photos list.</li>\n<li>Press <b>X</b> (Text tool) and click where the text goes. Type the text, then choose the font, size, colour, bold, italic, alignment, outline and shadow.</li>\n<li>The text is a layer: drag it, drag a corner to size it, or turn it with the round handle. Double-click it to change the words.</li>\n<li>The <b>Colours</b> panel sets the text colour (a click on a colour recolours the selected text) and the page colour for new files.</li></ol></section>\n\n<section id=\"h-more\"><h3>10. Updates, privacy and tips</h3>\n<ul><li><b>Updates:</b> choose <b>File \u203a Install an update\u2026</b> and pick the .mprupdate file. Your open project carries over.</li>\n<li><b>Privacy:</b> in <b>Settings</b> (Ctrl+K), <b>Erase my saved list entries, backgrounds and kept work</b> clears everything Photo Desk has kept in this browser.</li>\n<li><b>Workspace:</b> the <b>Window</b> menu hides or shows panels, and Tab hides them all. <b>Reset workspace</b> puts everything back.</li>\n<li><b>Shortcuts:</b> <b>Help \u203a Keyboard shortcuts</b> (F1) lists every shortcut.</li></ul></section>";
+const HELP_HTML="<section id=\"h-start\"><h3>1. Getting started</h3>\n<p>Photo Desk runs in your browser (Chrome or Edge works best). Your photos never leave your computer. Nothing is uploaded.</p>\n<p>The screen has these parts:</p>\n<ul><li><b>Menu bar</b> at the top: every command, with its keyboard shortcut. Below it, the <b>options bar</b> shows the settings of the current tool.</li>\n<li><b>Tool strip</b> on the left edge, and the <b>photo</b> in the middle.</li>\n<li><b>Photos</b> and <b>Layers</b> panels: all the photos in your project, and the layers of the open photo.</li>\n<li><b>Colours</b> panel and the settings panel with four tabs: <b>Name</b>, <b>Retouch</b>, <b>Add label texts</b> and <b>Export</b>.</li></ul>\n<p>On a phone the parts are stacked in one column.</p>\n<p>Your work is kept automatically. If you close the page, press <b>Continue</b> next time to pick up where you left off.</p></section>\n\n<section id=\"h-add\"><h3>2. Add your photos</h3>\n<ol><li>Choose <b>File \u203a Add photos\u2026</b> (Ctrl+Shift+O), or <b>File \u203a Add a folder of photos\u2026</b>. You can also drag photos onto the page.</li>\n<li>Click a photo in the list to open it. Ctrl-click or Shift-click selects several.</li>\n<li>To sort photos, make folders with <b>Edit \u203a New folder\u2026</b>. Exports keep the folders.</li></ol>\n<p class=\"tip\">Ctrl+A selects all photos, Ctrl+D deselects, Ctrl+J duplicates a photo and Delete removes it from the list. Your original files are never changed.</p></section>\n\n<section id=\"h-name\"><h3>3. Name your photos</h3>\n<p>A new name is built from <b>name parts</b> that you decide yourself, for example Client, Product, Colour and Angle.</p>\n<ol><li>Choose <b>Edit \u203a Customise name parts\u2026</b>. Add your parts, tick the ones to use, drag them into order and pick the separator (space, _ , - or .).</li>\n<li>On the <b>Name</b> tab, pick a value for each part. Use <b>+ Add a new entry\u2026</b> to add a value to a list. It is remembered next time.</li>\n<li>The new name is shown under the photo and in the list straight away.</li></ol>\n<p>Every list starts at <b>None</b>, which leaves that part out. If every part is None, the photo keeps its original name.</p>\n<p>To use your own words instead, type or paste any name in <b>Type or paste a name</b>. Names you have used are kept under <b>Edit \u203a Use a saved name\u2026</b>.</p>\n<p class=\"tip\">If two photos get the same name, the second one becomes \u201cname (2)\u201d.</p></section>\n\n<section id=\"h-edit\"><h3>4. Retouch a photo</h3>\n<ol><li>Select a photo and open the <b>Retouch</b> tab.</li>\n<li>Start with a <b>Quick fix</b>, such as Auto fix colour, White background or Web ready. Then fine-tune in the sections below:\n<ul><li><b>Colour correction:</b> exposure, contrast, highlights, shadows, saturation, warmth and sharpening.</li>\n<li><b>Background:</b> keep it, clean it up, or replace it with fabric, grey canvas, a plain colour, your own picture or transparency. Edge sensitivity controls how much is cut away.</li>\n<li><b>Size, crop and rotate:</b> the output size (for example Square post 1080 \u00d7 1080), the margin, straightening and flipping.</li></ul></li>\n<li>Untick <b>Show original</b> (or press \\) to see the result, and tick it again to compare.</li>\n<li>Press <b>Save edits</b> (Ctrl+Enter). Nothing is changed until you do.</li></ol>\n<p class=\"tip\">To give other photos the same look, use <b>Edit \u203a Copy edits</b> (Ctrl+Shift+C). Then select the other photos and use <b>Paste edits</b> (Ctrl+Shift+V). Ctrl+Z undoes any step.</p></section>\n\n<section id=\"h-tools\"><h3>5. Use the tools</h3>\n<p>The tools are in the column next to the photo. Each one has a key:</p>\n<table><tr><td><kbd>Esc</kbd></td><td>Pointer: select a layer or the photo</td></tr>\n<tr><td><kbd>V</kbd></td><td>Move and resize the subject</td></tr>\n<tr><td><kbd>X</kbd></td><td>Text: click to add text, click a text to change it</td></tr>\n<tr><td><kbd>M</kbd> <kbd>L</kbd> <kbd>W</kbd></td><td>Rectangle, Lasso and Magic wand: remove or keep an area</td></tr>\n<tr><td><kbd>C</kbd></td><td>Crop</td></tr>\n<tr><td><kbd>T</kbd></td><td>Warp the subject</td></tr>\n<tr><td><kbd>I</kbd></td><td>Eyedropper: use a colour from the photo as the background</td></tr>\n<tr><td><kbd>J</kbd></td><td>Spot healing: remove specks and marks</td></tr>\n<tr><td><kbd>S</kbd></td><td>Clone stamp: Alt-click the source, then paint</td></tr>\n<tr><td><kbd>B</kbd> <kbd>E</kbd></td><td>Brush brings parts back, and Eraser rubs parts out</td></tr>\n<tr><td><kbd>P</kbd></td><td>Paint brush: paint with the Text colour on its own layer</td></tr>\n<tr><td><kbd>U</kbd></td><td>Shapes: drag to draw a line, arrow, rectangle or ellipse</td></tr>\n<tr><td><kbd>K</kbd></td><td>Fill bucket: fill the whole page, or a same-coloured area, with the Text colour</td></tr>\n<tr><td><kbd>G</kbd></td><td>Gradient: drag across the photo for a colour fade</td></tr>\n<tr><td><kbd>H</kbd> / Space</td><td>Hand: move around a zoomed photo</td></tr>\n<tr><td><kbd>Z</kbd></td><td>Zoom (Alt-click zooms out)</td></tr></table>\n<p>The options bar above the photo shows the settings of the current tool. <kbd>[</kbd> and <kbd>]</kbd> change the brush size.</p></section>\n\n<section id=\"h-layers\"><h3>6. Add a layer (a picture on top)</h3>\n<p>When the photo is missing something, you can place a cut-out of another picture on top of it.</p>\n<ol><li>Choose <b>Layer \u203a New layer from a picture\u2026</b> (Ctrl+Shift+N), or press <b>Add a layer</b> at the top of the Retouch tab.</li>\n<li>Its plain background is removed automatically. If too much or too little is removed, change <b>Edge sensitivity</b>.</li>\n<li>Drag the layer to move it, drag a corner to size it and drag the round handle to turn it. The arrow keys nudge it.</li>\n<li>To select a layer, click it with the Pointer (Esc) or in the Layers list. Click outside the layers to select the photo again.</li>\n<li>Edit the selected layer with Eraser and Brush, the Rectangle, Lasso and Magic wand, or Crop (C).</li>\n<li>To make it blend in, press <b>Match the photo's colour</b>, or adjust its brightness, contrast, saturation and warmth. <b>Layer \u203a Match all layers to the photo</b> does every layer at once.</li></ol>\n<p class=\"tip\">Layers take effect immediately and are saved with the project. Ctrl+] and Ctrl+[ change their order, the eye button hides a layer, and Delete removes the selected layer.</p></section>\n\n<section id=\"h-label\"><h3>7. Add a label bar (optional)</h3>\n<p>On the <b>Add label texts</b> tab, tick <b>Add a label bar</b>. Then type a title, pick a colour and add the texts to show. The bar is added under the photo, only on the exported file.</p></section>\n\n<section id=\"h-export\"><h3>8. Export</h3>\n<ol><li>Open the <b>Export</b> tab, or the <b>File</b> menu.</li>\n<li>Choose the file type (JPG, PNG, WebP, AVIF, TIFF, BMP, GIF, PDF or the same as the original) and the maximum file size.</li>\n<li>Choose one of these:\n<ul><li><b>Photos + Excel list (.zip)</b> (Ctrl+E): every photo with its new name, plus an Excel list with thumbnails and links.</li>\n<li><b>Photos only</b> (Ctrl+Shift+E): saves the photos into a folder you pick.</li>\n<li><b>Excel list only</b>.</li></ul></li></ol>\n<p class=\"tip\">Exported photos have hidden data such as GPS location removed.</p></section>\n\n<section id=\"h-proj\"><h3>9. Save and open projects</h3>\n<ul><li><b>File \u203a Save project</b> (Ctrl+S) saves a small .pdproj file with the names, edits, folders and layers, but not the photos. When you open it later, point to the photo folder and the photos are found by file name.</li>\n<li><b>File \u203a Save project with photos\u2026</b> (Ctrl+Alt+S) saves everything in one file, which is handy for moving the work to another computer.</li>\n<li><b>File \u203a Open file\u2026</b> (Ctrl+O) opens either kind to carry on editing, or opens pictures.</li></ul></section>\n\n<section id=\"h-new\"><h3>New file and text</h3>\n<ol><li>Choose <b>File \u203a New file\u2026</b> (Ctrl+Alt+N). The size is the same as the open photo, or pick a ready size (square, story, Full HD, A4 and more) or type your own. Choose a white, black, see-through or coloured background, then <b>Create</b>. The blank page is added to the Photos list.</li>\n<li>Press <b>X</b> (Text tool) and click where the text goes. Type the text, then choose the font, size, colour, bold, italic, alignment, outline and shadow.</li>\n<li>The text is a layer: drag it, drag a corner to size it, or turn it with the round handle. Double-click it to change the words.</li>\n<li>The <b>Colours</b> panel sets the text colour (a click on a colour recolours the selected text) and the page colour for new files.</li></ol><p><b>Drawing and aligning:</b> the Paint brush (P), Shapes (U) and Gradient (G) use the Text colour from the Colours panel, and each drawing becomes its own layer. While you drag a layer, it snaps to the middle and to the edges of the page, and a pink guide line shows it. Hold Alt to move it freely. The align buttons in the Layers panel, and Layer › Align, line a layer up with the left, right, top or bottom edge, or centre it.</p></section>\n\n<section id=\"h-more\"><h3>10. Updates, privacy and tips</h3>\n<ul><li><b>Updates:</b> choose <b>File \u203a Install an update\u2026</b> and pick the .mprupdate file. Your open project carries over.</li>\n<li><b>Privacy:</b> in <b>Settings</b> (Ctrl+K), <b>Erase my saved list entries, backgrounds and kept work</b> clears everything Photo Desk has kept in this browser.</li>\n<li><b>Workspace:</b> the <b>Window</b> menu hides or shows panels, and Tab hides them all. <b>Reset workspace</b> puts everything back.</li>\n<li><b>Shortcuts:</b> <b>Help \u203a Keyboard shortcuts</b> (F1) lists every shortcut.</li></ul></section>";
 const HELP_CSS=".hg h3{font-size:15px;margin:18px 0 6px}.hg p,.hg li{line-height:1.5;margin:4px 0}.hg ol,.hg ul{padding-left:22px;margin:4px 0}.hg .tip{border-left:3px solid #4a90d9;padding:4px 10px;background:rgba(74,144,217,.12);border-radius:3px}.hg table{border-collapse:collapse;margin:6px 0}.hg td{padding:3px 10px 3px 0;vertical-align:top}.hg kbd{display:inline-block;min-width:16px;padding:0 5px;border:1px solid #888;border-radius:3px;font:12px ui-monospace,monospace;text-align:center}";
 function showHelp(){
   const b=$("#helpBody");if(!b.dataset.ok){b.innerHTML=HELP_HTML;b.dataset.ok=1;
@@ -3396,11 +3487,15 @@ const TOOLS=[
  ["crop","Crop","C",SV('<path d="M6 2v16h16"/><path d="M2 6h16v16"/>')],
  ["warp","Warp: reshape the subject","T",SV('<path d="M4 6c5-2 11 2 16 0v12c-5 2-11-2-16 0z"/>')],
  ["text","Type: click the photo to add text, click text to change it","X",SV('<path d="M5 6V4h14v2M12 4v16M9 20h6"/>')],
+ ["shape","Shapes: drag to draw a line, arrow, rectangle or ellipse","U",SV('<rect x="3" y="10" width="10" height="10" rx="1"/><circle cx="15.5" cy="8.5" r="5.5"/>')],
  ["eyedrop","Eyedropper: pick a background colour","I",SV('<path d="M14 4l6 6M17 7l-9 9-4 1 1-4 9-9"/><path d="M13 5l6 6"/>')],
  ["heal","Spot healing brush","J",SV('<rect x="3" y="8" width="18" height="8" rx="4" transform="rotate(-45 12 12)"/><path d="M11 11h2M12 10v2"/>')],
  ["clone","Clone stamp (Alt-click the source)","S",SV('<path d="M9 4h6v5l3 3H6l3-3z"/><path d="M5 15h14v3H5z"/>')],
  ["brush","Brush: paint the subject back (keep)","B",SV('<path d="M20 4L10 14"/><path d="M10 14c-3-1-5 1-5 3s-1 3-2 3c3 1 7 0 7-3"/>')],
+ ["paint","Paint brush: paint with the Text colour","P",SV('<rect x="4" y="3.5" width="13" height="6" rx="1.5"/><path d="M17 6.5h2.5v5H12v3.5"/><rect x="10.5" y="15" width="3" height="6" rx="1"/>')],
  ["eraser","Eraser: remove","E",SV('<path d="M4 16l9-9 6 6-6 6H8z"/><path d="M8 19h12"/>')],
+ ["fill","Fill bucket: fill the page or a same-coloured area with the Text colour","K",SV('<path d="M5 11l6-6 8 8-6 6z"/><path d="M5 11h14"/><path d="M19.5 15.5c1 1.4 1.5 2.4 1.5 3a1.5 1.5 0 01-3 0c0-.6.5-1.6 1.5-3z"/>')],
+ ["grad","Gradient: drag across the photo for a colour fade","G",SV('<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 4v16" stroke-opacity=".95"/><path d="M12 4v16" stroke-opacity=".6"/><path d="M16 4v16" stroke-opacity=".3"/>')],
  ["hand","Hand: move around a zoomed photo (hold Space)","H",SV('<path d="M8 12V6a1.5 1.5 0 013 0v5M11 11V4.5a1.5 1.5 0 013 0V11M14 11V6a1.5 1.5 0 013 0v7c0 4-3 7-6 7s-4-1-6-4l-2.5-4a1.5 1.5 0 012.5-1.5L8 13"/>')],
  ["zoom","Zoom: click to zoom in, Alt-click to zoom out","Z",SV('<circle cx="10" cy="10" r="6"/><path d="M14.5 14.5L20 20M7.5 10h5M10 7.5v5"/>')]];
 const TOOL_KEY=Object.fromEntries(TOOLS.filter(t=>t[2].length===1).map(t=>[t[2].toLowerCase(),t[0]]));
@@ -3415,7 +3510,7 @@ function setTool(t){
   const needCut=["marquee","lasso","wand","brush","eraser"].includes(t);
   if(needCut&&rtOf(form).bgMode==="keep"&&!curLayer())status("This tool keeps or removes parts of the cut-out, so it works when the background is replaced (Background panel). Healing and clone work on any photo.","bad");
   if(t!=="crop"&&cropOn)setCrop(false);if(t!=="warp"&&shapeOn)setShape(false);if(t!=="move"&&posOn)setPos(false);
-  handLock=t==="hand";pickTool=["pointer","eyedrop","zoom","text"].includes(t)?t:"pointer";
+  handLock=t==="hand";pickTool=["pointer","eyedrop","zoom","text",...DRAW_T].includes(t)?t:"pointer";if(DRAW_T.includes(t))showEdited();
   layCropOn=false;
   if(t==="move")setPos(true);else if(t==="crop"){if(curLayer()){if(cropOn)setCrop(false);layCropOn=true;showEdited();status(`Crop layer “${curLayer().n}”: drag a frame over the part of the layer to keep. Clear crop in the Layers panel undoes it.`);}else setCrop(true);}else if(t==="warp")setShape(true);
   const bm={brush:["brush","K"],eraser:["brush","R"],marquee:["rect",areaMode],lasso:["lasso",areaMode],wand:["wand",areaMode],heal:["brush","H"],clone:["brush","C"]}[t];
@@ -3427,7 +3522,7 @@ function setTool(t){
 function syncTools(){try{placeLayBox();}catch(e){}
   const t=curTool(),col=$("#toolCol");if(!col)return;
   col.querySelectorAll("[data-tool]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.tool===t)));
-  const st=$("#stage");["eyedrop","zoom"].forEach(x=>st.classList.toggle("t-"+x,t===x));
+  const st=$("#stage");["eyedrop","zoom"].forEach(x=>st.classList.toggle("t-"+x,t===x));st.classList.toggle("t-draw",DRAW_T.includes(t));
   const o=$("#toolOpts");let h="";
   const size=`<span>Size</span><input type="range" min="1" max="30" step="1" value="${brushSize}" data-opt="size" aria-label="Brush size"><b data-optv="size">${brushSize}</b><span class="muted">[ ] keys</span>`;
   const km=`<span class="bseg" role="group" aria-label="Remove or keep"><button type="button" data-opt="mode" data-v="R" aria-pressed="${brushMode==="R"}">Remove</button><button type="button" data-opt="mode" data-v="K" aria-pressed="${brushMode==="K"}">Keep</button></span>`;
@@ -3438,6 +3533,12 @@ function syncTools(){try{placeLayBox();}catch(e){}
   else if(t==="clone")h=`<b>Clone stamp</b>${size}<span class="muted">${cloneSrc?"source set · Alt-click for a new one":"Alt-click to pick the source"}</span>`;
   else if(t==="eyedrop")h=`<b>Eyedropper</b><span class="muted">click the photo to use that colour as the background</span>`;
   else if(t==="zoom")h=`<b>Zoom</b><span class="muted">click to zoom in · Alt-click to zoom out</span><button type="button" class="tb" data-zoom="0">Fit</button>`;
+  else if(DRAW_T.includes(t)){const seg=(k,a)=>`<span class="bseg" role="group">${a.map(([x,l])=>`<button type="button" data-dk="${k}" data-v="${x}" aria-pressed="${drawOpt[k]===x}">${l}</button>`).join("")}</span>`,
+      ds=`<span>Size</span><input type="range" min="1" max="100" step="1" value="${drawOpt.size}" data-opt="dsize" aria-label="Line size"><b data-optv="dsize">${drawOpt.size}</b>`;
+    h=t==="paint"?`<b>Paint brush</b>${ds}<span class="muted">paints with the Text colour, on its own layer</span>`
+     :t==="shape"?`<b>Shapes</b>${seg("shape",[["line","Line"],["arrow","Arrow"],["rect","Rectangle"],["ellipse","Ellipse"]])}<label class="toggle"><input type="checkbox" data-opt="dfill"${drawOpt.fill?" checked":""}> <span>Fill</span></label>${ds}`
+     :t==="fill"?`<b>Fill bucket</b>${seg("area",[["page","Whole page"],["same","Same-coloured area"]])}<span>Tolerance</span><input type="range" min="1" max="120" value="${drawOpt.ftol}" data-opt="ftol" aria-label="Tolerance"><b data-optv="ftol">${drawOpt.ftol}</b><span class="muted">click to fill with the Text colour</span>`
+     :`<b>Gradient</b>${seg("grad",[["linear","Straight"],["radial","Round"]])}${seg("to",[["clear","Text colour to see-through"],["page","Text colour to Page colour"]])}<span class="muted">drag across the photo</span>`;}
   else if(t==="text")h=`<b>Type</b><span class="muted">click where the text goes · click a text to change it</span>`;
   else if(t==="hand")h=`<b>Hand</b><span class="muted">drag to move around the zoomed photo</span>`;
   if(h){if(o.dataset.t!==t||o.hidden){o.innerHTML=h;o.dataset.t=t;}else{const kb=o.querySelectorAll("[data-opt=mode]");kb.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===brushMode)));}o.hidden=false;}
@@ -3447,7 +3548,7 @@ function syncTools(){try{placeLayBox();}catch(e){}
 }
 function initTools(){
   const col=$("#toolCol");
-  col.innerHTML=TOOLS.map(([id,l,k,svg],i)=>`${i===1||i===6||i===9||i===13?'<span class="tsep"></span>':""}<button type="button" data-tool="${id}" aria-label="${l} (${k})" aria-pressed="false"${id==="move"?' id="posBtn"':id==="crop"?' id="cropBtn"':id==="warp"?' id="shapeBtn"':id==="hand"?' id="handBtn"':""}>${svg}</button>`).join("");
+  col.innerHTML=TOOLS.map(([id,l,k,svg],i)=>`${i===1||i===6||i===10||i===17?'<span class="tsep"></span>':""}<button type="button" data-tool="${id}" aria-label="${l} (${k})" aria-pressed="false"${id==="move"?' id="posBtn"':id==="crop"?' id="cropBtn"':id==="warp"?' id="shapeBtn"':id==="hand"?' id="handBtn"':""}>${svg}</button>`).join("");
   let tip=null;
   col.addEventListener("pointerover",e=>{const b=e.target.closest("[data-tool]");if(!b)return;const T=TOOLS.find(x=>x[0]===b.dataset.tool);if(!tip){tip=document.createElement("div");tip.className="tooltip";document.body.appendChild(tip);}
     tip.innerHTML=`${esc(T[1])}<kbd>${T[2]}</kbd>`;const r=b.getBoundingClientRect();tip.style.left=(r.right+8)+"px";tip.style.top=(r.top+3)+"px";tip.hidden=false;});
@@ -3751,8 +3852,9 @@ async function updateThumbs(){
     }catch(e){p.thumbKey=key;}
   }}finally{thumbBusy=false;}
 }
-const APP_VERSION=72,APP_NAME="3.2.0"; // APP_VERSION is the build number (updates compare it); APP_NAME is what people see
+const APP_VERSION=73,APP_NAME="3.3.0"; // APP_VERSION is the build number (updates compare it); APP_NAME is what people see
 const UPDATE_LOG=[ // newest first
+ [73,"2026-12-09","Version 3.3.0","New tools: Paint brush (P) paints with the Text colour, Shapes (U) draws lines, arrows, rectangles and ellipses, Fill bucket (K) fills the page or a same-coloured area, and Gradient (G) makes a colour fade. Each drawing is its own layer. Layers snap to the middle and the edges of the page with guide lines (hold Alt to move freely), and new align buttons line a layer up with an edge or centre it. New empty layer to paint on. The Layers panel can be made taller by dragging its corner. Buttons at the top hide or show the Photos, Layers, Colours and settings panels.","3.3.0"],
  [72,"2026-12-09","Version 3.2.0","File › New file (Ctrl+Alt+N) makes a blank page: the same size as the photo by default, or a preset size (square, portrait, story, Full HD, 4K, A4, A5, Letter) or your own, with a white, black, see-through or coloured background. New Type tool (X): click the photo or page to add text, with font, size, colour, bold, italic, alignment, outline and shadow. Text is a layer, so you can move, size, turn and fade it, and double-click it to change the words later. File › Open file (Ctrl+O) opens a saved project to keep editing it, or pictures. Blank pages come back by themselves when you open a project. New workspace layout: the options bar runs across the top, the tools sit in a slim strip, and a Colours panel (text and page colour with swatches) and a Layers panel sit beside the photo list. The Select menu is gone: its commands are now at the end of the Edit menu.","3.2.0"],
  [71,"2026-11-26","Version 3.1.0","Photo Desk now has a website that works on computers, tablets and phones and can be added to the home screen. The website updates itself: it checks when you open it, when you come back to it and every hour, installs a new version in the background and offers Restart (Help › Check for updates checks at once). Saved copies keep using signed update files. Fonts and helpers are now built in, so opening the program contacts no other company. Text in all languages now shows correctly when the file is opened from your computer. Settings shows the licence and a clearer privacy note.","3.1.0"],
  [70,"2026-11-18","Version 3.0.3","New How to use guide in the Help menu (Shift+F1): a step-by-step guide to adding, naming, retouching, layers, the label bar, export and projects. Help › Download the user guide saves it as a page you can keep, print or share.","3.0.3"],
@@ -4073,7 +4175,7 @@ async function removeUpdate(){
 
 /* ---------- Wiring ---------- */
 function renderAll(){syncForm();renderMyCodes();renderPreview();renderList();}
-loadScheme();buildFields();buildRt();initBrush();initZoom();initShape();initCrop();initFolders();initPos();initUndo();initNameMem();initTools();initMenus();initParts();initLayers();initText();initNew();initWorkspace();$("#rtSave").onclick=saveRt;
+loadScheme();buildFields();buildRt();initBrush();initZoom();initShape();initCrop();initFolders();initPos();initUndo();initNameMem();initTools();initMenus();initParts();initLayers();initText();initNew();initWorkspace();initDraw();$("#panelSw").addEventListener("click",e=>{const b=e.target.closest("[data-panel]");if(b)togglePanel(b.dataset.panel);});syncPanelSw();$("#rtSave").onclick=saveRt;
 { // ◀ ▶ beside every slider: one small step per press (rotation 0.5°), hold to keep going
   // while held, heavy sliders redraw the preview a few times a second so the numbers keep moving smoothly
   let rep=0,hold=0,held=0,thr=0;const stepTilt=(k,dir,auto)=>{const el=$("#rt-"+k);if(!el)return;const mi=+el.min,ma=+el.max,st=k==="tilt"?0.5:(+el.step||1);

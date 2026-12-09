@@ -2,6 +2,16 @@
 
 Photo Desk uses version numbers in the form major.minor.patch. The current version is shown next to the name at the top of the app.
 
+## 3.3.0 (build 73), 9 December 2026
+- **Paint brush (P):** paints with the Text colour on its own layer. Pick a layer made with New empty layer to paint on it.
+- **Shapes (U):** drag to draw a line, an arrow, a rectangle or an ellipse, as an outline or filled.
+- **Fill bucket (K):** fills the whole page, or a same-coloured area, with the Text colour.
+- **Gradient (G):** drag across the photo for a straight or round colour fade, to see-through or to the Page colour.
+- **Every drawing is a layer,** so you can move, size, turn, fade and reorder it later.
+- **Snapping and alignment:** layers snap to the middle and the edges of the page while you drag them, with a guide line. Hold Alt to move freely. Align buttons in the Layers panel, and in the Layer menu, line a layer up with an edge or centre it.
+- **New empty layer** in the Layers panel and the Layer menu.
+- **Panels:** drag the corner of the Layers panel to make it taller. Buttons in the top bar hide or show the Photos, Layers, Colours and settings panels.
+
 ## 3.2.0 (build 72), 9 December 2026
 - **New file:** File › New file (Ctrl+Alt+N) makes a blank page. By default it is the same size as the photo. You can also pick a preset size (square, portrait, story, Full HD, 4K, A4, A5, Letter, 6×4 in) or type your own, with a white, black, see-through or coloured background.
 - **Type tool (X):** click the photo or page to add text. Choose the font, size, colour, bold, italic, alignment, outline and shadow. Text is a layer: move, size, turn and fade it, and double-click it to change the words.
